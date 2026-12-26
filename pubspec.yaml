@@ -1,0 +1,28 @@
+name: zipsite
+description: ZipSite - Deploy static websites and web projects from ZIP files via GitHub Pages.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  file_picker: ^8.1.4
+  archive: ^3.6.1
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.2
+  qr_flutter: ^4.1.0
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
