@@ -136,7 +136,7 @@ class SuccessScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    onPressed: () => Share.share(url),
+                    onPressed: () => SharePlus.instance.share(ShareParams(text: url)),
                     icon: const Icon(Icons.share_rounded, color: AppColors.accent),
                     label: Text(
                       l.t('مشاركة', 'Share'),

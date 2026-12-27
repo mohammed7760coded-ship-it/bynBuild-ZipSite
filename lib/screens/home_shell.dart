@@ -88,19 +88,14 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _pickZip({String? updateRepoName}) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['zip'],
-        withData: true,
       );
-      if (result == null || result.files.isEmpty) return;
-      final file = result.files.first;
-      if (file.bytes == null) {
-        _snack(l.t('تعذّر قراءة بيانات الملف', 'Could not read file bytes'), error: true);
-        return;
-      }
+      if (file == null) return;
       setState(() => _analyzing = true);
-      final project = ZipAnalyzer.analyzeZipBytes(file.bytes!, file.name);
+      final bytes = await file.readAsBytes();
+      final project = ZipAnalyzer.analyzeZipBytes(bytes, file.name);
       setState(() => _analyzing = false);
 
       if (updateRepoName != null) {
